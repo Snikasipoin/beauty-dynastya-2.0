@@ -877,7 +877,7 @@
   },
   "regulations": {
     "back": "Torna alla home",
-    "description": "Regole di partecipazione e checklist per preparare i lavori Lash, Nails e PMU. Scegli una categoria e la lingua del documento per leggere i requisiti o scaricare il PDF.",
+    "description": "Regolamenti e checklist per i lavori di concorso Lash, Nails, PMU e Brows (sopracciglia). Scegli la categoria e la lingua per leggere i requisiti o scaricare il PDF.",
     "category": "Categoria",
     "all": "Tutte",
     "language": "Lingua dei documenti",
@@ -911,6 +911,10 @@
       "pmu-regulations": {
         "title": "Regolamento PMU 2027",
         "description": "Regole di partecipazione e requisiti dei lavori in gara per il trucco permanente e i mini tatuaggi."
+      },
+      "brows-regulations": {
+        "title": "Regolamento Brows",
+        "description": "Regole di partecipazione e criteri di valutazione dei lavori di concorso dedicati alle sopracciglia."
       }
     }
   },

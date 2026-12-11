@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { isRegulationLanguage, regulationCategoryLabels, regulationLanguages, regulations } from '../data/regulations'
 import type { RegulationCategory, RegulationLanguage } from '../data/regulations'
 
-const categories = ['all', 'lash', 'nails', 'pmu'] as const
+const categories: readonly ('all' | RegulationCategory)[] = ['all', ...(Object.keys(regulationCategoryLabels) as RegulationCategory[])]
 
 export function Regulations() {
   const { t, i18n } = useTranslation()

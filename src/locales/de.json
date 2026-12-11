@@ -877,7 +877,7 @@
   },
   "regulations": {
     "back": "Zur Startseite",
-    "description": "Teilnahmeregeln und Checklisten zur Vorbereitung der Wettbewerbsarbeiten für Lash, Nails und PMU. Wählen Sie eine Kategorie und Dokumentensprache, um die Anforderungen zu lesen oder eine PDF herunterzuladen.",
+    "description": "Teilnahmebedingungen und Checklisten für Wettbewerbsarbeiten in Lash, Nails, PMU und Brows (Augenbrauen). Wählen Sie eine Kategorie und Dokumentensprache, um die Anforderungen zu lesen oder das PDF herunterzuladen.",
     "category": "Kategorie",
     "all": "Alle",
     "language": "Dokumentensprache",
@@ -911,6 +911,10 @@
       "pmu-regulations": {
         "title": "PMU-Reglement 2027",
         "description": "Teilnahmeregeln und Anforderungen an Wettbewerbsarbeiten für Permanent Make-up und Mini-Tattoos."
+      },
+      "brows-regulations": {
+        "title": "Brows-Reglement",
+        "description": "Teilnahmebedingungen und Bewertungskriterien für Wettbewerbsarbeiten im Bereich Augenbrauen."
       }
     }
   },

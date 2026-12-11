@@ -11,7 +11,7 @@ export const regulationLanguages = [
 ] as const
 
 export type RegulationLanguage = typeof regulationLanguages[number]['code']
-export const regulationCategoryLabels = { lash: 'Lash', nails: 'Nails', pmu: 'PMU' } as const
+export const regulationCategoryLabels = { lash: 'Lash', nails: 'Nails', pmu: 'PMU', brows: 'Brows' } as const
 export type RegulationCategory = keyof typeof regulationCategoryLabels
 export type RegulationKind = 'regulations' | 'checklist'
 
@@ -40,6 +40,9 @@ for (const [path, url] of Object.entries(files)) {
   // Язык берём из имени PDF: названия папок разнородны и ненадёжны.
   const match = path.match(/\/Beauty_Dynastya_(LASH|NAILS)_(Regulations|Checklist)_([A-Z]{2})(?: \(\d+\))?\.pdf$/)
   const pmuMatch = path.match(/\/Beauty_Dynasty_PMU_2027_([A-Z]{2})\.pdf$/)
+  const browsMatch = path.match(/\/Beauty_Dynastya_BROWS_([A-Z]{2})\.pdf$/)
+  // Русский исходник использует отдельное имя с редакцией v2.
+  const browsRussian = path === '../../reglament/brows/русский/Beauty_Dynastya_BROWS_regulations_RU_v2.pdf'
   // Русский оригинал PMU состоит из изображений и не содержит кода языка в имени.
   // Язык проверен по страницам PDF; исходное имя и содержимое сохраняем.
   const pmuRussian = path === '../../reglament/pmu/Beauty_Dynasty_PMU_2027_NEW_PHOTOS_10_POINTS.pdf'
@@ -54,6 +57,10 @@ for (const [path, url] of Object.entries(files)) {
     category = 'pmu'
     kind = 'regulations'
     language = pmuMatch ? pmuMatch[1].toLowerCase() : 'ru'
+  } else if (browsMatch || browsRussian) {
+    category = 'brows'
+    kind = 'regulations'
+    language = browsMatch ? browsMatch[1].toLowerCase() : 'ru'
   } else {
     throw new Error(`Unknown regulation filename: ${path}`)
   }
