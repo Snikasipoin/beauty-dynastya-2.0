@@ -877,7 +877,7 @@
   },
   "regulations": {
     "back": "Zur Startseite",
-    "description": "Teilnahmebedingungen und Checklisten für Wettbewerbsarbeiten in Lash, Nails, PMU und Brows (Augenbrauen). Wählen Sie eine Kategorie und Dokumentensprache, um die Anforderungen zu lesen oder das PDF herunterzuladen.",
+    "description": "Teilnahmebedingungen und Checklisten für Wettbewerbsarbeiten in Lash, Nails, PMU, Brows (Augenbrauen) und Make Up. Wählen Sie eine Kategorie und Dokumentensprache, um die Anforderungen zu lesen oder das PDF herunterzuladen.",
     "category": "Kategorie",
     "all": "Alle",
     "language": "Dokumentensprache",
@@ -915,6 +915,10 @@
       "brows-regulations": {
         "title": "Brows-Reglement",
         "description": "Teilnahmebedingungen und Bewertungskriterien für Wettbewerbsarbeiten im Bereich Augenbrauen."
+      },
+      "makeup-regulations": {
+        "title": "Make-Up-Reglement",
+        "description": "Teilnahmebedingungen und Bewertungskriterien für Wettbewerbsarbeiten im Bereich Make-up."
       }
     }
   },

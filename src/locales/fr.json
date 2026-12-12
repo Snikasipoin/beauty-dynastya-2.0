@@ -877,7 +877,7 @@
   },
   "regulations": {
     "back": "Retour à l’accueil",
-    "description": "Règlements et checklists des travaux de concours Lash, Nails, PMU et Brows (sourcils). Choisissez une catégorie et la langue du document pour lire les exigences ou télécharger le PDF.",
+    "description": "Règlements et checklists des travaux de concours Lash, Nails, PMU, Brows (sourcils) et Make Up. Choisissez une catégorie et la langue du document pour lire les exigences ou télécharger le PDF.",
     "category": "Catégorie",
     "all": "Toutes",
     "language": "Langue des documents",
@@ -915,6 +915,10 @@
       "brows-regulations": {
         "title": "Règlement Brows",
         "description": "Règles de participation et critères de notation des travaux de concours consacrés aux sourcils."
+      },
+      "makeup-regulations": {
+        "title": "Règlement Make Up",
+        "description": "Règles de participation et critères de notation des travaux de concours de maquillage."
       }
     }
   },

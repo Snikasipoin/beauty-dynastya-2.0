@@ -20,9 +20,9 @@ for (const [language, locale] of Object.entries(locales)) {
       await page.goto(`/?lang=${language}#/regulations`)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale.nav.regulations)
       await expect(page).toHaveTitle(`${locale.nav.regulations} — Beauty Dynastya`)
-      await expect(page.locator(cards)).toHaveCount(5)
+      await expect(page.locator(cards)).toHaveCount(6)
       await expect(page.locator('#regulation-language')).toHaveValue('auto')
-      await expect(page.locator(`${cards} a[download]`)).toHaveCount(language === 'de' ? 3 : 5)
+      await expect(page.locator(`${cards} a[download]`)).toHaveCount(language === 'de' ? 4 : 6)
       await page.evaluate(() => document.fonts.ready)
       const overflow = await page.evaluate(() => {
         const width = document.documentElement.clientWidth
@@ -51,9 +51,9 @@ test('category, search, reset and missing translations work together', async ({ 
   await expect(page.locator(cards)).toHaveCount(0)
   await expect(page.getByRole('heading', { name: ru.regulations.empty })).toBeVisible()
   await page.getByRole('button', { name: ru.regulations.reset, exact: true }).click()
-  await expect(page.locator(cards)).toHaveCount(5)
+  await expect(page.locator(cards)).toHaveCount(6)
   await page.locator('#regulation-language').selectOption('de')
-  await expect(page.locator(`${cards} a[download]`)).toHaveCount(3)
+  await expect(page.locator(`${cards} a[download]`)).toHaveCount(4)
   await expect(page.locator('[data-regulation-id="lash-checklist"]')).toContainText('Перевода на DE пока нет')
   await expect(page.locator('[data-regulation-id="nails-regulations"]')).toContainText('Перевода на DE пока нет')
 })
@@ -144,20 +144,20 @@ test('hash route supports refresh, back, section links, skip link and mobile men
   await expect(page.locator('#regulations-title')).toBeVisible()
 })
 
-test('all 42 translations point to actual PDF files, with reading and downloading', async ({ page }) => {
+test('all 51 translations point to actual PDF files, with reading and downloading', async ({ page }) => {
   await page.goto('/?lang=en#/regulations')
   const links = new Set<string>()
   for (const language of ['ru', 'en', 'de', 'fr', 'it', 'es', 'pl', 'ro', 'he']) {
     await page.locator('#regulation-language').selectOption(language)
     const readLinks = page.locator(`${cards} a[target="_blank"]`)
     const downloadLinks = page.locator(`${cards} a[download]`)
-    await expect(downloadLinks).toHaveCount(language === 'de' ? 3 : language === 'ro' ? 4 : 5)
+    await expect(downloadLinks).toHaveCount(language === 'de' ? 4 : language === 'ro' ? 5 : 6)
     const hrefs = await readLinks.evaluateAll((elements) => elements.map((element) => (element as HTMLAnchorElement).href))
     const downloads = await downloadLinks.evaluateAll((elements) => elements.map((element) => (element as HTMLAnchorElement).href))
     expect(hrefs).toEqual(downloads)
     for (const href of hrefs) links.add(href)
   }
-  expect(links.size).toBe(42)
+  expect(links.size).toBe(51)
   for (const href of links) {
     const response = await page.request.get(href)
     expect(response.ok(), href).toBe(true)
@@ -211,4 +211,39 @@ test('Brows filter includes all nine languages and the original Russian v2 docum
   const download = await downloadPromise
   expect(download.suggestedFilename()).toBe('Beauty_Dynastya_BROWS_regulations_EN.pdf')
   expect(await download.failure()).toBeNull()
+})
+
+test('Make Up filter includes all nine languages, search and downloading', async ({ page }) => {
+  await page.goto('/?lang=ru#/regulations')
+  const filter = page.getByRole('group', { name: ru.regulations.category, exact: true }).getByRole('button', { name: 'Make Up', exact: true })
+  await filter.click()
+  await expect(filter).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator(cards)).toHaveCount(1)
+  const makeup = page.locator('[data-regulation-id="makeup-regulations"]')
+  await expect(makeup.getByRole('heading')).toHaveText(ru.regulations.documents['makeup-regulations'].title)
+  await expect(makeup.locator('a[download]')).toHaveAttribute('href', /Beauty_Dynastya_MAKEUP_RU/)
+  await page.locator('#regulation-search').fill('МАКИЯЖ')
+  await expect(makeup).toBeVisible()
+  await page.locator('#regulation-search').fill('')
+  const links = new Set<string>()
+  for (const language of ['ru', 'en', 'de', 'fr', 'it', 'es', 'pl', 'ro', 'he']) {
+    await page.locator('#regulation-language').selectOption(language)
+    await expect(makeup.locator('a[download]')).toHaveAttribute('download', new RegExp('_MAKEUP_regulations_' + language.toUpperCase() + '\\.pdf$'))
+    links.add((await makeup.locator('a[download]').getAttribute('href'))!)
+  }
+  expect(links.size).toBe(9)
+  await page.getByRole('button', { name: 'EN', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Make Up', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(makeup.getByRole('heading')).toHaveText(en.regulations.documents['makeup-regulations'].title)
+  await page.locator('#regulation-language').selectOption('auto')
+  const downloadPromise = page.waitForEvent('download')
+  await makeup.locator('a[download]').click()
+  const download = await downloadPromise
+  expect(download.suggestedFilename()).toBe('Beauty_Dynastya_MAKEUP_regulations_EN.pdf')
+  expect(await download.failure()).toBeNull()
+  const popupPromise = page.waitForEvent('popup')
+  await makeup.locator('a[target="_blank"]').click()
+  const popup = await popupPromise
+  await expect.poll(() => popup.url()).toMatch(/Beauty_Dynastya_MAKEUP_EN/)
+  await popup.close()
 })

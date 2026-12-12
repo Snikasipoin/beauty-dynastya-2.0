@@ -877,7 +877,7 @@
   },
   "regulations": {
     "back": "Back to home",
-    "description": "Participation rules and checklists for Lash, Nails, PMU and Brows competition entries. Choose a category and document language to read the requirements or download a PDF.",
+    "description": "Participation rules and checklists for Lash, Nails, PMU, Brows and Make Up competition entries. Choose a category and document language to read the requirements or download a PDF.",
     "category": "Category",
     "all": "All",
     "language": "Document language",
@@ -915,6 +915,10 @@
       "brows-regulations": {
         "title": "Brows regulations",
         "description": "Participation rules and judging criteria for eyebrow competition entries."
+      },
+      "makeup-regulations": {
+        "title": "Make Up regulations",
+        "description": "Participation rules and judging criteria for makeup competition entries."
       }
     }
   },
