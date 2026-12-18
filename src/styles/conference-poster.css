@@ -1,6 +1,5 @@
 @layer components {
   .conference-poster {
-    --poster-red: #ff414b;
     color: #fffaf6;
     background: #070506;
     border-block: 1px solid #2d1b1e;
@@ -10,7 +9,7 @@
     width: min(94%, 1440px);
     margin-inline: auto;
   }
-  .poster-masthead, .poster-footer, .poster-online, .poster-masthead p, .poster-frame a {
+  .poster-masthead, .poster-footer, .poster-online, .poster-masthead p, .conference-back {
     display: flex;
     align-items: center;
     gap: 1em;
@@ -22,10 +21,10 @@
   .poster-masthead, .poster-footer { justify-content: space-between; padding-block: 1.3cqi; }
   .poster-masthead { border-bottom: 1px solid #391e21; min-height: 6.3cqi; }
   .poster-masthead :is(h1, h2) { max-width: 28ch; font-size: 1.15em; text-wrap: balance; }
-  .poster-masthead :is(h1, h2)::first-line { color: var(--poster-red); }
-  .poster-frame a { min-height: 44px; transition: color .18s; }
-  .poster-frame a:hover { color: var(--poster-red); }
-  .poster-masthead svg, .poster-online svg { color: var(--poster-red); width: 1.6em; height: 1.6em; flex: none; }
+  .poster-masthead :is(h1, h2)::first-line { color: var(--color-gold); }
+  .conference-back { min-height: 44px; transition: color .18s; }
+  .conference-back:hover { color: var(--color-gold); }
+  .poster-masthead svg, .poster-online svg { color: var(--color-gold); width: 1.6em; height: 1.6em; flex: none; }
   .poster-masthead p svg, .poster-translation svg { fill: currentColor; stroke-width: 1; }
   .poster-stage {
     position: relative;
@@ -66,7 +65,7 @@
   .poster-name { width: 91%; }
   .conference-date {
     display: block;
-    color: var(--poster-red);
+    color: var(--color-gold);
     font-size: clamp(1rem, 1.78cqi, 1.65rem);
     line-height: 1.2;
     font-weight: 800;
@@ -118,18 +117,67 @@
   .conference-facts dd {
     grid-area: 1 / 1;
     font: 500 3.65cqi/1 var(--font-display);
-    color: var(--poster-red);
+    color: var(--color-gold);
     letter-spacing: -.03em;
   }
   .poster-footer { border-top: 1px solid #391e21; gap: 2cqi; padding-block: .85cqi; }
   .poster-footer > span { font-size: 1.52cqi; }
   .poster-footer::before { content: ''; height: 1px; background: #453b3e; flex: 1; order: 1; }
-  .poster-footer a { order: 2; }
-  .poster-footer svg { width: 2.6em; height: 2em; transition: transform .2s; }
+  .poster-footer .conference-action { order: 2; }
+  .conference-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    max-width: 100%;
+    min-height: 3.75rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: .6rem .7rem .6rem 1.5rem;
+    border-radius: 10px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-size: clamp(.9rem, 1.15vw, 1.125rem);
+    text-transform: uppercase;
+    font-weight: 800;
+    line-height: 1.3;
+    transition: background-color .18s, color .18s;
+  }
+  .conference-action svg {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: .55rem;
+    border-radius: 50%;
+    color: var(--color-gold);
+    background: var(--color-ink);
+    stroke-width: 2.4;
+  }
+  .conference-action:is(:hover, :focus-visible) { background: var(--color-cream); }
+  .conference-light .conference-action { color: var(--color-gold); background: var(--color-ink); }
+  .conference-light .conference-action svg { color: var(--color-ink); background: var(--color-gold); }
+  .conference-light .conference-action:is(:hover, :focus-visible) { color: var(--color-cream); background: #48212a; }
   @media (prefers-reduced-motion: no-preference) {
-    .poster-footer a:hover svg { transform: translateX(4px); }
+    .conference-action[data-in-view]::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, #fff8 47%, #fff2 53%, transparent 65%);
+      animation: conference-sheen 1.1s .25s ease-in-out both;
+    }
+    .conference-light .conference-action::before { opacity: .35; }
+    .conference-action svg { transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+    .conference-action:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+    .conference-action:where([data-conference-cta]):is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+    .conference-action:active svg { transform: scale(.9); }
   }
 
+  @media (max-width: 704px) {
+    .conference-action { width: 100%; gap: .75rem; padding-left: 1rem; font-size: .875rem; }
+  }
   @container (max-width: 860px) {
     .poster-stage { min-height: 73cqi; }
     .poster-copy { width: 28%; }
@@ -153,7 +201,7 @@
     .poster-description { max-width: 49ch; font-size: .9375rem; }
     .poster-online, .poster-translation { font-size: .75rem; gap: .55rem; margin-top: .875rem; font-weight: 600; text-transform: none; }
     .poster-translation { position: static; width: auto; margin-block: .5rem 1.25rem; }
-    .poster-translation svg { border: none; padding: 0; width: 1.6em; height: 1.6em; color: var(--poster-red); }
+    .poster-translation svg { border: none; padding: 0; width: 1.6em; height: 1.6em; color: var(--color-gold); }
     .conference-facts { display: flex; width: 100%; border-top: 1px solid #43363a; padding-block: 1.2rem; }
     .conference-facts > div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .65rem; padding: 0 .25rem; text-align: center; }
     .conference-facts > div + div { border-top: 0; border-left: 1px solid #43363a; }
@@ -161,7 +209,11 @@
     .conference-facts dt { font-size: clamp(.61rem, 2.5cqi, .8rem); }
     .poster-footer { padding-block: .6rem; }
     .poster-footer > span { display: none; }
-    .poster-footer::before { order: 2; }
-    .poster-footer a { width: 100%; justify-content: space-between; font-size: .875rem; }
+    .poster-footer::before { display: none; }
   }
+}
+
+@keyframes conference-sheen {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }

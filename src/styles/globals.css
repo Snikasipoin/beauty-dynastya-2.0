@@ -98,8 +98,6 @@
   .conference-track-list li { @apply rounded-full border border-line px-4 py-2.5 text-xs font-bold tracking-wide text-gold sm:text-sm; }
   .conference-light { @apply bg-cream text-ink; }
   .conference-light :focus-visible { outline-color: var(--color-accent); }
-  .conference-cta-dark { @apply bg-ink text-cream; }
-  .conference-cta-dark:hover { color: var(--color-ink); background: var(--color-gold); }
   .conference-registration { @apply py-14 sm:py-20; }
   .conference-registration-layout { @apply grid items-center gap-10 lg:grid-cols-2 lg:gap-16; }
   .conference-offer { @apply flex flex-wrap items-center gap-x-6 gap-y-2 font-display text-4xl leading-tight font-bold sm:text-5xl; }

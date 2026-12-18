@@ -1,7 +1,8 @@
-import { ArrowUpRight, Globe, Languages, Video } from 'lucide-react'
+import { Globe, Languages, Video } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { conference } from '../data/conference'
 import { ConferencePoster } from './ConferencePoster'
+import { ConferenceAction } from './ConferenceAction'
 import detailImage from '../assets/images/conference/detail.webp'
 
 const benefits = [
@@ -52,9 +53,7 @@ export function Conference() {
           </div>
           <div>
             <p className="conference-registration-copy">{t('conference.closing')}</p>
-            <a href={conference.telegram} target="_blank" rel="noopener noreferrer" className="btn-primary conference-cta-dark" data-conference-cta>
-              {t('conference.cta')}<ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
-            </a>
+            <ConferenceAction />
             <p className="mt-3 text-sm">{t('conference.telegramHint')}</p>
           </div>
         </div>

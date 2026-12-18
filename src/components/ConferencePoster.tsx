@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, Sparkle } from 'lucide-react'
+import { ArrowLeft, Globe, Sparkle } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { conference } from '../data/conference'
 import portrait from '../assets/images/conference/portrait.webp'
+import { ConferenceAction } from './ConferenceAction'
 
 // В программу входят оба дня, указанные в афише.
 const days = (Date.parse(conference.endDate) - Date.parse(conference.startDate)) / 86_400_000 + 1
@@ -48,12 +49,7 @@ export function ConferencePoster({ preview = false }: { preview?: boolean }) {
         </div>
         <div className="poster-footer">
           <span>{conference.tracks.join(' · ')}</span>
-          {preview ? (
-            <a href="#/conference">{t('conference.teaserCta')}<ArrowRight aria-hidden="true" /></a>
-          ) : (
-            <a href={conference.telegram} target="_blank" rel="noopener noreferrer" data-conference-cta
-              title={t('conference.telegramHint')}>{t('conference.cta')}<ArrowUpRight aria-hidden="true" /></a>
-          )}
+          <ConferenceAction preview={preview} />
         </div>
       </div>
     </section>
