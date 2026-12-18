@@ -924,16 +924,13 @@
   },
   "conference": {
     "title": "International online beauty conference",
-    "metaTitle": "BEAUTY DYNASTY — beauty conference, 1–15 December 2026",
-    "metaDescription": "BEAUTY DYNASTY international online conference: 1–15 December 2026, experts, masterclasses and simultaneous interpretation. 100 free places. Register on Telegram.",
+    "metaTitle": "BEAUTY DYNASTY — beauty conference, 5–20 February 2027",
+    "metaDescription": "BEAUTY DYNASTY international online conference: 5–20 February 2027, experts, masterclasses and simultaneous interpretation. 100 free places. Register on Telegram.",
     "back": "Back to home",
-    "dates": "1–15 December 2026",
-    "invitation": "Join an international online conference for beauty industry professionals!",
-    "freeSeats": "{{count}} free places",
+    "dates": "5–20 February 2027",
     "cta": "Reserve a free place",
     "telegramHint": "Register on Telegram · opens in a new tab",
-    "imageCaption": "Online. From any country.",
-    "heroAlt": "Editorial beauty photograph featuring makeup, lashes and burgundy nails",
+    "imageCaption": "Online worldwide",
     "detailAlt": "Professional brushes, lashes and cosmetic pigments on a dark surface",
     "programTitle": "New techniques. Fresh perspectives. International expertise.",
     "programDescription": "Discover talks by international experts, masterclasses, new techniques and the latest beauty industry trends.",
@@ -955,9 +952,11 @@
     "tracksDescription": "From permanent makeup and lashes to nails and hair. Explore the fields that inspire your professional growth.",
     "freeSeatsLabel": "free places",
     "limited": "Places are limited — register while they are available!",
-    "closing": "Spend 1–15 December with the international beauty community. Join BEAUTY DYNASTY and discover new techniques and ideas.",
-    "teaserTitle": "Beauty without borders",
-    "teaserDescription": "BEAUTY DYNASTY — an international online beauty conference. Experts, masterclasses and simultaneous interpretation.",
-    "teaserCta": "Explore the conference"
+    "closing": "Join BEAUTY DYNASTY online from 5 to 20 February 2027 for masterclasses with international beauty professionals.",
+    "teaserDescription": "Discover new techniques in masterclasses with beauty professionals from around the world.",
+    "teaserCta": "Explore the conference",
+    "daysLabel": "days",
+    "tracksLabel": "tracks",
+    "registration": "Registration open"
   }
 }

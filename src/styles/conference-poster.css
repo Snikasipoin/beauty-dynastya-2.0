@@ -1,0 +1,167 @@
+@layer components {
+  .conference-poster {
+    --poster-red: #ff414b;
+    color: #fffaf6;
+    background: #070506;
+    border-block: 1px solid #2d1b1e;
+  }
+  .poster-frame {
+    container-type: inline-size;
+    width: min(94%, 1440px);
+    margin-inline: auto;
+  }
+  .poster-masthead, .poster-footer, .poster-online, .poster-masthead p, .poster-frame a {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.35;
+    font-size: clamp(.72rem, 1.15cqi, 1rem);
+  }
+  .poster-masthead, .poster-footer { justify-content: space-between; padding-block: 1.3cqi; }
+  .poster-masthead { border-bottom: 1px solid #391e21; min-height: 6.3cqi; }
+  .poster-masthead :is(h1, h2) { max-width: 28ch; font-size: 1.15em; text-wrap: balance; }
+  .poster-masthead :is(h1, h2)::first-line { color: var(--poster-red); }
+  .poster-frame a { min-height: 44px; transition: color .18s; }
+  .poster-frame a:hover { color: var(--poster-red); }
+  .poster-masthead svg, .poster-online svg { color: var(--poster-red); width: 1.6em; height: 1.6em; flex: none; }
+  .poster-masthead p svg, .poster-translation svg { fill: currentColor; stroke-width: 1; }
+  .poster-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 65cqi;
+    padding-block: 20cqi 2.4cqi;
+  }
+  .poster-name, .poster-backdrop { font-family: var(--font-display); font-weight: 700; fill: currentColor; }
+  .poster-backdrop {
+    position: absolute;
+    z-index: -2;
+    inset: 1cqi 0 auto;
+    width: 100%;
+    height: 45cqi;
+    color: #cb101a;
+    mask-image: linear-gradient(black, #000b 51%, #0002);
+  }
+  .conference-hero-image {
+    position: absolute;
+    z-index: -1;
+    top: 6cqi;
+    left: 28%;
+    width: 51%;
+    mask-image: linear-gradient(black 52%, #000c 73%, transparent 92%);
+  }
+  .poster-copy { width: 27%; }
+  .poster-script {
+    display: block;
+    font: 400 5.3cqi/1 'Mrs Saint Delafield', cursive;
+    transform: rotate(-5deg);
+    padding-left: .5cqi;
+    margin-bottom: .6cqi;
+  }
+  .poster-name { width: 91%; }
+  .conference-date {
+    display: block;
+    color: var(--poster-red);
+    font-size: clamp(1rem, 1.78cqi, 1.65rem);
+    line-height: 1.2;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-block: 1.4cqi 1.1cqi;
+  }
+  .poster-description, .poster-translation {
+    font-size: clamp(.875rem, 1.23cqi, 1.125rem);
+    line-height: 1.55;
+    color: #e3dcdd;
+    font-weight: 500;
+  }
+  .poster-online { margin-top: 2.4cqi; font-size: clamp(.7rem, 1cqi, .875rem); }
+  .poster-translation {
+    position: absolute;
+    top: 49%;
+    right: 2%;
+    width: 23%;
+    display: flex;
+    align-items: center;
+    gap: 1.3cqi;
+    line-height: 1.35;
+    text-shadow: 0 1px 5px #140609;
+    overflow-wrap: anywhere;
+  }
+  .poster-translation svg {
+    flex: none;
+    width: 5cqi;
+    height: 5cqi;
+    border: 1px solid #fff4;
+    border-radius: 50%;
+    padding: 1.5cqi;
+  }
+  .conference-facts { width: 18.5%; }
+  .conference-facts > div {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    align-items: center;
+    padding-block: 1.5cqi;
+  }
+  .conference-facts > div + div { border-top: 1px solid #43363a; }
+  .conference-facts dt {
+    font-size: clamp(.68rem, 1cqi, .9375rem);
+    line-height: 1.35;
+    text-transform: uppercase;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .conference-facts dd {
+    grid-area: 1 / 1;
+    font: 500 3.65cqi/1 var(--font-display);
+    color: var(--poster-red);
+    letter-spacing: -.03em;
+  }
+  .poster-footer { border-top: 1px solid #391e21; gap: 2cqi; padding-block: .85cqi; }
+  .poster-footer > span { font-size: 1.52cqi; }
+  .poster-footer::before { content: ''; height: 1px; background: #453b3e; flex: 1; order: 1; }
+  .poster-footer a { order: 2; }
+  .poster-footer svg { width: 2.6em; height: 2em; transition: transform .2s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .poster-footer a:hover svg { transform: translateX(4px); }
+  }
+
+  @container (max-width: 860px) {
+    .poster-stage { min-height: 73cqi; }
+    .poster-copy { width: 28%; }
+    .poster-description { font-size: .8125rem; }
+    .poster-translation { top: 43%; width: 25%; right: 0; font-size: .8125rem; }
+    .conference-facts { width: 21%; }
+    .conference-facts dt { font-size: .625rem; }
+    .poster-online { font-size: .625rem; }
+  }
+  @container (max-width: 660px) {
+    .poster-masthead { padding-block: .875rem; gap: .75rem; }
+    .poster-masthead, .poster-masthead p, .poster-masthead a { font-size: .65rem; }
+    .poster-masthead p, .poster-masthead a { text-align: right; max-width: 45%; gap: .6rem; }
+    .poster-stage { display: block; padding-block: 43cqi 0; }
+    .poster-backdrop { top: 3cqi; height: 58cqi; }
+    .conference-hero-image { width: 76%; left: 25%; top: 12cqi; mask-image: linear-gradient(black 53%, transparent 82%); }
+    .poster-copy { width: 100%; }
+    .poster-name { width: 47%; }
+    .poster-script { font-size: 10cqi; margin-bottom: 2cqi; width: 49%; }
+    .conference-date { margin-block: 5cqi 3cqi; font-size: clamp(1.05rem, 5cqi, 1.55rem); }
+    .poster-description { max-width: 49ch; font-size: .9375rem; }
+    .poster-online, .poster-translation { font-size: .75rem; gap: .55rem; margin-top: .875rem; font-weight: 600; text-transform: none; }
+    .poster-translation { position: static; width: auto; margin-block: .5rem 1.25rem; }
+    .poster-translation svg { border: none; padding: 0; width: 1.6em; height: 1.6em; color: var(--poster-red); }
+    .conference-facts { display: flex; width: 100%; border-top: 1px solid #43363a; padding-block: 1.2rem; }
+    .conference-facts > div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .65rem; padding: 0 .25rem; text-align: center; }
+    .conference-facts > div + div { border-top: 0; border-left: 1px solid #43363a; }
+    .conference-facts dd { font-size: clamp(2rem, 8.5cqi, 3rem); }
+    .conference-facts dt { font-size: clamp(.61rem, 2.5cqi, .8rem); }
+    .poster-footer { padding-block: .6rem; }
+    .poster-footer > span { display: none; }
+    .poster-footer::before { order: 2; }
+    .poster-footer a { width: 100%; justify-content: space-between; font-size: .875rem; }
+  }
+}

@@ -1,6 +1,8 @@
 @import '@fontsource-variable/manrope';
 @import './fonts.css';
+@import '@fontsource/mrs-saint-delafield/latin-400.css';
 @import 'tailwindcss' source('../');
+@import './conference-poster.css';
 
 @theme {
   --color-canvas: #0c0b0d;
@@ -85,20 +87,6 @@
   .header-actions { @apply mt-2 flex flex-col gap-3 min-[1440px]:mt-0 min-[1440px]:ml-2 min-[1440px]:flex-row; }
   /* Общая геометрия действий: размер не зависит от исходных стилей кнопок. */
   .header-action { @apply min-h-12 rounded-[10px] px-3 py-3 text-sm leading-normal; }
-  .conference-back { @apply mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-cream; }
-  .conference-hero { @apply pt-6 pb-14 sm:pb-20; }
-  .conference-hero-layout { @apply grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12; }
-  .conference-hero-copy { min-width: 0; }
-  .conference-title { font-size: clamp(2.75rem, 4.5vw, 4.75rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; text-wrap: initial; }
-  .conference-event-name { @apply mt-5 font-display text-xl font-bold tracking-wide text-gold; }
-  .conference-date { @apply my-6 flex items-center gap-3 text-base font-semibold sm:text-lg; }
-  .conference-hero .conference-date { @apply text-gold; }
-  .conference-lead { @apply max-w-xl text-base leading-relaxed text-muted sm:text-lg; }
-  .conference-seats { @apply mt-7 mb-4 text-lg font-bold text-cream sm:text-xl; }
-  .conference-cta { @apply bg-gold text-ink hover:bg-cream; }
-  .conference-hero-media { @apply relative min-w-0 overflow-hidden rounded-2xl bg-panel; aspect-ratio: 1 / 1.08; }
-  .conference-hero-image { @apply h-full w-full object-cover; object-position: 72% center; }
-  .conference-image-caption { @apply absolute inset-x-0 bottom-0 flex flex-wrap justify-between gap-3 bg-canvas/90 px-5 py-4 text-xs font-semibold tracking-wide text-cream sm:px-7 sm:text-sm; }
   .conference-program { @apply border-t border-line; }
   .conference-program-heading { @apply mb-10 grid items-end gap-6 lg:grid-cols-2 lg:gap-12; }
   .conference-benefits { @apply grid gap-x-10 gap-y-7 border-y border-line py-8 md:grid-cols-3 md:py-10; }
@@ -118,30 +106,6 @@
   .conference-offer > span { color: var(--color-accent); font-size: clamp(6rem, 12vw, 10rem); line-height: 0.9; }
   .conference-limited { @apply mt-6 max-w-md text-sm leading-relaxed sm:text-base; }
   .conference-registration-copy { @apply mb-6 max-w-lg text-lg leading-relaxed sm:text-xl; }
-  .conference-teaser {
-    @apply relative isolate overflow-hidden bg-canvas py-10 text-cream sm:py-14;
-  }
-  /* Затухает только фон: текст, фотография и кнопка остаются чёткими. */
-  .conference-teaser::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(ellipse at 85% 80%, color-mix(in srgb, var(--color-accent) 46%, transparent), transparent 65%), linear-gradient(115deg, var(--color-canvas) 5%, color-mix(in srgb, var(--color-accent) 24%, var(--color-canvas)) 58%, var(--color-ink));
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 22%, black 76%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, black 22%, black 76%, transparent);
-  }
-  .conference-teaser-layout { @apply relative grid items-center gap-7 lg:grid-cols-12 lg:gap-0; }
-  .conference-teaser-copy { @apply relative z-10 min-w-0 lg:col-start-1 lg:col-end-8 lg:row-start-1; }
-  .conference-teaser h2 { max-width: 14ch; font-size: clamp(3rem, 6.7vw, 6rem); line-height: 0.98; letter-spacing: -0.025em; font-weight: 600; }
-  .conference-teaser h2::after { content: ''; display: block; width: clamp(6rem, 12vw, 11rem); height: 2px; margin-top: 1.25rem; background: var(--color-accent); }
-  .conference-teaser-details { @apply mt-5 max-w-lg bg-canvas/75 p-5 sm:p-6 lg:ml-16; }
-  .conference-teaser-description { @apply max-w-prose text-sm leading-relaxed text-muted; }
-  .conference-teaser .conference-date { @apply my-4 text-sm text-cream sm:text-base; }
-  .conference-teaser-seats { @apply mb-5 text-sm font-bold text-gold; }
-  .conference-teaser-media { @apply relative z-0 overflow-hidden rounded-lg bg-canvas lg:col-start-6 lg:col-end-13 lg:row-start-1; height: clamp(22rem, 32vw, 30rem); }
-  .conference-teaser-media img { @apply h-full w-full object-cover; object-position: 75% center; }
 }
 
 @keyframes hero-logo-turn {

@@ -1,7 +1,7 @@
-import { ArrowLeft, ArrowUpRight, CalendarDays, Globe, Languages, Video } from 'lucide-react'
+import { ArrowUpRight, Globe, Languages, Video } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { conference } from '../data/conference'
-import heroImage from '../assets/images/conference/hero.webp'
+import { ConferencePoster } from './ConferencePoster'
 import detailImage from '../assets/images/conference/detail.webp'
 
 const benefits = [
@@ -15,28 +15,7 @@ export function Conference() {
 
   return (
     <>
-      <section className="conference-hero" aria-labelledby="conference-title">
-        <div className="container-shell">
-          <a href="#top" className="conference-back"><ArrowLeft className="size-4" aria-hidden="true" />{t('conference.back')}</a>
-          <div className="conference-hero-layout">
-            <div className="conference-hero-copy">
-              <h1 id="conference-title" className="conference-title">{t('conference.title')}</h1>
-              <p className="conference-event-name">{conference.name}</p>
-              <p className="conference-date"><CalendarDays className="size-5 shrink-0" aria-hidden="true" /><time dateTime={conference.startDate}>{t('conference.dates')}</time></p>
-              <p className="conference-lead">{t('conference.invitation')}</p>
-              <p className="conference-seats">{t('conference.freeSeats', { count: conference.freeSeats })}</p>
-              <a href={conference.telegram} target="_blank" rel="noopener noreferrer" className="btn-primary conference-cta" data-conference-cta>
-                {t('conference.cta')}<ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
-              </a>
-              <p className="mt-3 text-sm text-muted">{t('conference.telegramHint')}</p>
-            </div>
-            <div className="conference-hero-media">
-              <img src={heroImage} alt={t('conference.heroAlt')} width="1536" height="1024" fetchPriority="high" className="conference-hero-image" />
-              <div className="conference-image-caption"><span>{t('conference.imageCaption')}</span><span>01—15 / 12</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ConferencePoster />
 
       <section className="conference-program section-space" aria-labelledby="conference-program-title">
         <div className="container-shell">

@@ -14,7 +14,7 @@ import { ApplicationForm } from './components/ApplicationForm'
 import { Footer } from './components/Footer'
 import { Regulations } from './components/Regulations'
 import { Conference } from './components/Conference'
-import { ConferenceTeaser } from './components/ConferenceTeaser'
+import { ConferencePoster } from './components/ConferencePoster'
 import { LegalPage } from './components/LegalPage'
 import { pageFromHash } from './lib/routes'
 
@@ -54,7 +54,7 @@ export default function App() {
       }}>{t('ui.skip')}</a>
       <Header page={page} />
       <main id="main" tabIndex={-1} className="w-full max-w-full">
-        {page === 'consent' || page === 'privacy' ? <LegalPage document={page} /> : page === 'conference' ? <Conference /> : page === 'regulations' ? <Regulations /> : <><Hero /><ConferenceTeaser /><About /><Nominations /><HowItWorks /><Judges /><Speakers /><Participants /><Partners /><ApplicationForm /></>}
+        {page === 'consent' || page === 'privacy' ? <LegalPage document={page} /> : page === 'conference' ? <Conference /> : page === 'regulations' ? <Regulations /> : <><Hero /><ConferencePoster preview /><About /><Nominations /><HowItWorks /><Judges /><Speakers /><Participants /><Partners /><ApplicationForm /></>}
       </main>
       <Footer page={page} />
     </div>

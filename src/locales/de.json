@@ -924,16 +924,13 @@
   },
   "conference": {
     "title": "Internationale Online-Beauty-Konferenz",
-    "metaTitle": "BEAUTY DYNASTY — Beauty-Konferenz, 1.–15. Dezember 2026",
-    "metaDescription": "Internationale Online-Konferenz BEAUTY DYNASTY: 1.–15. Dezember 2026, Experten, Masterclasses und Simultandolmetschen. 100 kostenlose Plätze. Anmeldung auf Telegram.",
+    "metaTitle": "BEAUTY DYNASTY — Beauty-Konferenz, 5.–20. Februar 2027",
+    "metaDescription": "Internationale Online-Konferenz BEAUTY DYNASTY: 5.–20. Februar 2027, Experten, Masterclasses und Simultandolmetschen. 100 kostenlose Plätze. Anmeldung auf Telegram.",
     "back": "Zur Startseite",
-    "dates": "1.–15. Dezember 2026",
-    "invitation": "Wir laden Beauty-Profis zur internationalen Online-Konferenz ein!",
-    "freeSeats": "{{count}} kostenlose Plätze",
+    "dates": "5.–20. Februar 2027",
     "cta": "Kostenlosen Platz sichern",
     "telegramHint": "Anmeldung auf Telegram · öffnet einen neuen Tab",
-    "imageCaption": "Online. Aus jedem Land.",
-    "heroAlt": "Beauty-Fotografie mit Make-up, Wimpern und bordeauxroten Nägeln",
+    "imageCaption": "Weltweit online",
     "detailAlt": "Professionelle Pinsel, Wimpern und Kosmetikpigmente auf dunklem Untergrund",
     "programTitle": "Neue Techniken. Frische Perspektiven. Internationale Expertise.",
     "programDescription": "Freuen Sie sich auf Vorträge internationaler Experten, Masterclasses, neue Techniken und aktuelle Beauty-Trends.",
@@ -955,9 +952,11 @@
     "tracksDescription": "Von Permanent Make-up und Wimpern bis zu Nägeln und Haaren. Entdecken Sie die Bereiche, die Sie beruflich weiterbringen.",
     "freeSeatsLabel": "kostenlose Plätze",
     "limited": "Die Plätze sind begrenzt — melden Sie sich rechtzeitig an!",
-    "closing": "Verbringen Sie den 1.–15. Dezember mit der internationalen Beauty-Community. Entdecken Sie bei BEAUTY DYNASTY neue Techniken und Ideen.",
-    "teaserTitle": "Beauty ohne Grenzen",
-    "teaserDescription": "BEAUTY DYNASTY — die internationale Online-Beauty-Konferenz. Experten, Masterclasses und Simultandolmetschen.",
-    "teaserCta": "Konferenz entdecken"
+    "closing": "Nehmen Sie vom 5. bis 20. Februar 2027 online an den Masterclasses von BEAUTY DYNASTY mit internationalen Beauty-Profis teil.",
+    "teaserDescription": "Internationale Beauty-Profis zeigen in ihren Masterclasses neue Techniken für die Praxis.",
+    "teaserCta": "Konferenz entdecken",
+    "daysLabel": "Tage",
+    "tracksLabel": "Bereiche",
+    "registration": "Anmeldung geöffnet"
   }
 }
